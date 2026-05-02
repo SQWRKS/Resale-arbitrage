@@ -90,7 +90,7 @@ class RiskAnalyser:
         combined_text = (listing.title + " " + listing.description).lower()
 
         # --- Flag: price suspiciously below market ---
-        if market_estimate.estimated_price > 0:
+        if market_estimate is not None and market_estimate.estimated_price > 0:
             ratio = listing.price / market_estimate.estimated_price
             if ratio < PRICE_BELOW_MARKET_MIN_RATIO:
                 flags.append(
@@ -125,7 +125,7 @@ class RiskAnalyser:
             raw_score += 0.05
 
         # --- Flag: very low market confidence ---
-        if market_estimate.confidence_score < 0.2:
+        if market_estimate is not None and market_estimate.confidence_score < 0.2:
             flags.append(
                 f"Low market data confidence (only {market_estimate.num_sales} sold "
                 f"listings found)"
@@ -133,7 +133,7 @@ class RiskAnalyser:
             raw_score += 0.10
 
         # --- Flag: high price spread uncertainty ---
-        if market_estimate.spread_percent > 80:
+        if market_estimate is not None and market_estimate.spread_percent > 80:
             flags.append(
                 f"Wide market price spread ({market_estimate.spread_percent:.0f}%) "
                 "— actual resale value is uncertain"
