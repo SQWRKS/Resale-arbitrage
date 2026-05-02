@@ -40,8 +40,10 @@ SUSPICIOUS_KEYWORDS: frozenset[str] = frozenset(
     }
 )
 
-# How much a listing price can be below market before triggering a flag
-PRICE_BELOW_MARKET_THRESHOLD = 0.60  # flag if price < 40% of market estimate
+# Minimum ratio of listing price to market estimate before flagging.
+# A value of 0.40 means: flag if listing price < 40% of market estimate
+# (i.e. more than 60% below market value).
+PRICE_BELOW_MARKET_MIN_RATIO = 0.40
 
 
 class RiskAnalyser:
@@ -90,10 +92,10 @@ class RiskAnalyser:
         # --- Flag: price suspiciously below market ---
         if market_estimate.estimated_price > 0:
             ratio = listing.price / market_estimate.estimated_price
-            if ratio < (1 - PRICE_BELOW_MARKET_THRESHOLD):
+            if ratio < PRICE_BELOW_MARKET_MIN_RATIO:
                 flags.append(
                     f"Price £{listing.price:.0f} is more than "
-                    f"{PRICE_BELOW_MARKET_THRESHOLD*100:.0f}% below "
+                    f"{(1 - PRICE_BELOW_MARKET_MIN_RATIO)*100:.0f}% below "
                     f"market estimate £{market_estimate.estimated_price:.0f}"
                 )
                 raw_score += 0.35

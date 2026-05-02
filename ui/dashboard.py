@@ -139,7 +139,7 @@ def create_app(config: dict | None = None) -> Flask:
             )
         except Exception as exc:  # noqa: BLE001
             logger.exception("API search error: %s", exc)
-            return jsonify({"error": str(exc)}), 500
+            return jsonify({"error": "An internal error occurred. Please try again."}), 500
 
         return jsonify(
             {
