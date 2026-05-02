@@ -1,0 +1,53 @@
+# ============================================================
+# Resale Arbitrage — Application Configuration
+# ============================================================
+# Copy and edit this file before running.
+# Lines starting with '#' are comments.
+
+# ---- eBay API ----
+ebay:
+  # Register at https://developer.ebay.com to get these credentials
+  app_id: "YOUR_EBAY_APP_ID"
+  cert_id: ""          # Required only for OAuth (sold listings via Browse API)
+  site_id: "EBAY-GB"
+
+# ---- Search defaults ----
+search:
+  default_keywords: []
+  max_budget: 500        # Maximum purchase price (£)
+  min_roi: 20            # Minimum return on investment (%)
+  max_distance: 25       # Maximum collection distance (miles); 0 = no limit
+  postcode: "SW1A 1AA"   # Your home postcode for distance calculation
+
+# ---- Cost model ----
+costs:
+  ebay_fee_percent: 13.0         # eBay final value fee
+  payment_fee_percent: 2.9       # PayPal / payment processor fee
+  travel_cost_per_mile: 0.30     # HMRC advisory mileage rate (£/mile)
+
+# ---- Alerts ----
+alerts:
+  deal_score_threshold: 70       # Send alerts for deals scoring ≥ this value
+
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    sender: ""                   # Your Gmail address
+    password: ""                 # App password (not your Gmail password!)
+    recipient: ""                # Where to send alerts
+
+  telegram:
+    enabled: false
+    bot_token: ""                # From @BotFather on Telegram
+    chat_id: ""                  # Your Telegram chat/channel ID
+
+# ---- Caching ----
+cache:
+  ttl_hours: 24                  # How long to cache market estimates
+
+# ---- Web dashboard ----
+web:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
